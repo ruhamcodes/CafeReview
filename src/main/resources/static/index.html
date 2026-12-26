@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CafeReview | Discover Your Favorite Cafe</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        #backToTop {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 50px;
+            height: 50px;
+            background: #8b5e3c;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 28px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        #backToTop:hover {
+            background: #c58a3b;
+        }
+
+        #reviewActionMessage {
+            text-align: center;
+            color: #56804c;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+
+<body>
+<header>
+    <a href="#home" class="logo">☕ Cafe<span>Review</span></a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#cafes">Explore Cafes</a>
+        <a href="#review">Write a Review</a>
+        <a href="#customer">Reviews</a>
+    </nav>
+
+    <button type="button" id="darkModeToggle">🌙 Dark Mode</button>
+</header>
+
+<main>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="eyebrow">A LITTLE PLACE FOR EVERY TASTE</span>
+            <h1>Discover Your<br><span>Favorite Cafe.</span></h1>
+            <p>From cozy corners to beautiful spaces, discover cafes worth visiting and experiences worth sharing.</p>
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input type="text" id="searchInput" placeholder="Search by cafe name or location...">
+                <button type="button" onclick="searchCafes()">Find Cafes</button>
+            </div>
+
+            <div class="hero-note">
+                <span>✦</span> Discover places. Enjoy moments. Share experiences.
+            </div>
+        </div>
+
+        <div class="hero-decoration">
+            <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=800" alt="Warm cafe interior">
+            <div class="photo-label">
+                <span>YOUR NEXT FAVORITE PLACE</span>
+                <strong>Made for good moments.</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="statistics" id="statistics">
+        <div class="stat-card">
+            <h2 id="totalReviews">0</h2>
+            <p>Total Reviews</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="averageRating">0.0</h2>
+            <p>Average Rating</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="totalCafes">0</h2>
+            <p>Total Cafes</p>
+        </div>
+    </section>
+
+    <section class="cafes-section" id="cafes">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">PLACES TO FALL IN LOVE WITH</span>
+                <h2>Popular Cafes</h2>
+                <p>Explore lovely places and find somewhere special.</p>
+            </div>
+            <span class="heading-decoration">✳</span>
+        </div>
+
+        <div class="cafe-grid" id="cafeList"></div>
+        <p id="noResults" hidden>No cafes found. Try another search.</p>
+    </section>
+
+    <section class="review-section" id="review">
+        <div class="review-intro">
+            <span class="eyebrow">WE WOULD LOVE TO HEAR FROM YOU</span>
+            <h2>Every Experience<br>Has a Story.</h2>
+            <p>Visited a cafe recently? Share what made your visit special and help others find their next favorite place.</p>
+
+            <div class="review-quote">
+                “Good places become even better when experiences are shared.”
+            </div>
+        </div>
+
+        <div class="review-form-container">
+            <div class="form-heading">
+                <span>✎</span>
+                <div>
+                    <h3>Write Your Review</h3>
+                    <p>Tell us about your visit.</p>
+                </div>
+            </div>
+
+            <form id="reviewForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reviewerName">Your Name</label>
+                        <input type="text" id="reviewerName" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cafeName">Cafe Name</label>
+                        <input type="text" id="cafeName" placeholder="Enter cafe name" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Overall Experience</label>
+                    <div class="star-rating" id="starRating">
+                        <span data-value="1">★</span>
+                        <span data-value="2">★</span>
+                        <span data-value="3">★</span>
+                        <span data-value="4">★</span>
+                        <span data-value="5">★</span>
+                    </div>
+                    <input type="hidden" id="reviewRating" value="" autocomplete="off">
+                    <p id="ratingMessage">Select your rating</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="reviewTitle">Review Title</label>
+                    <input type="text" id="reviewTitle" placeholder="Give your experience a title" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="reviewText">Tell Us About Your Visit</label>
+                    <textarea id="reviewText" placeholder="How was the food, service, atmosphere, cleanliness and overall experience?" required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Share My Review <span>→</span>
+                </button>
+
+                <p id="reviewMessage"></p>
+            </form>
+        </div>
+    </section>
+
+    <section class="customer-section" id="customer">
+        <div class="section-heading centered">
+            <span class="eyebrow">SHARED EXPERIENCES</span>
+            <h2>What Visitors Are Saying</h2>
+            <p>Real experiences make discovering new places easier.</p>
+        </div>
+
+        <div class="review-sort">
+            <label for="sortReviews">Sort Reviews:</label>
+            <select id="sortReviews">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="highest">Highest Rating</option>
+                <option value="lowest">Lowest Rating</option>
+            </select>
+        </div>
+
+        <div class="review-search">
+            <input type="text" id="reviewSearch" placeholder="Search by cafe, reviewer, title, or review...">
+        </div>
+
+        <p id="reviewActionMessage"></p>
+        <div id="customerReviews"></div>
+        <div class="pagination">
+    <button type="button" id="previousPage">Previous</button>
+    <span id="pageInfo">Page 1</span>
+    <button type="button" id="nextPage">Next</button>
+</div>
+    </section>
+
+</main>
+
+<div class="edit-modal" id="editModal" style="display: none;">
+    <div class="edit-modal-content">
+        <button type="button" class="close-modal" id="closeEditModal">×</button>
+
+        <h2>Edit Your Review</h2>
+        <p>Update your experience below.</p>
+
+        <form id="editReviewForm">
+            <input type="hidden" id="editReviewId">
+
+            <div class="form-group">
+                <label for="editName">Your Name</label>
+                <input type="text" id="editName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="editCafe">Cafe Name</label>
+                <input type="text" id="editCafe" required>
+            </div>
+
+            <div class="form-group">
+                <label for="editRating">Rating</label>
+                <select id="editRating" required>
+                    <option value="5">★★★★★ - Excellent</option>
+                    <option value="4">★★★★ - Very Good</option>
+                    <option value="3">★★★ - Good</option>
+                    <option value="2">★★ - Fair</option>
+                    <option value="1">★ - Poor</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="editTitle">Review Title</label>
+                <input type="text" id="editTitle" required>
+            </div>
+
+            <div class="form-group">
+                <label for="editText">Your Review</label>
+                <textarea id="editText" required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Save Changes →</button>
+            <p id="editMessage"></p>
+        </form>
+    </div>
+</div>
+
+<div class="delete-modal" id="deleteModal" style="display: none;">
+    <div class="delete-modal-content">
+        <button type="button" class="close-modal" id="closeDeleteModal">×</button>
+
+        <h2>Delete Review?</h2>
+        <p>Are you sure you want to delete this review? This action cannot be undone.</p>
+
+        <div class="delete-modal-buttons">
+            <button type="button" id="cancelDelete">Cancel</button>
+            <button type="button" id="confirmDelete">Yes, Delete</button>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-logo">☕ CafeReview</div>
+        <p>Discover wonderful places. Share unforgettable experiences.</p>
+
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#cafes">Explore Cafes</a>
+            <a href="#customer">Customer Reviews</a>
+            <a href="#review">Write a Review</a>
+        </div>
+
+        <div class="footer-line"></div>
+
+        <p class="copyright">© 2026 CafeReview System. All rights reserved.</p>
+    </div>
+</footer>
+
+<button type="button" id="backToTop" title="Back to Top">↑</button>
+
+<script>
+
+async function loadCafes() {
+    const cafeList = document.getElementById("cafeList");
+    cafeList.innerHTML = '<p class="loading-message">Loading cafes...</p>';
+
+    try {
+        const response = await fetch("/cafes");
+
+        if (!response.ok) {
+            throw new Error("Could not load cafes");
+        }
+
+        const cafes = await response.json();
+        await displayCafes(cafes);
+
+    } catch (error) {
+        console.error("Could not load cafes:", error);
+        cafeList.innerHTML = `<p class="error-message">Sorry, we couldn't load the cafes. Please try again later.</p>`;
+    }
+}
+
+async function getAverageRating(cafeName) {
+    try {
+        const response = await fetch(
+            "/reviews/average/" + encodeURIComponent(cafeName)
+        );
+
+        if (!response.ok) {
+            throw new Error("Could not load average rating");
+        }
+
+        return Number(await response.json());
+
+    } catch (error) {
+        console.error("Could not load average rating:", error);
+        return 0;
+    }
+}
+
+async function displayCafes(cafes) {
+    const container = document.getElementById("cafeList");
+    const noResults = document.getElementById("noResults");
+
+    container.innerHTML = "";
+
+    if (cafes.length === 0) {
+        noResults.textContent = "No cafes available yet. Check back soon!";
+        noResults.hidden = false;
+        return;
+    }
+
+    noResults.hidden = true;
+
+    for (const cafe of cafes) {
+        const card = document.createElement("article");
+        card.className = "cafe-card";
+
+        const imageContainer = document.createElement("div");
+        imageContainer.className = "image-container";
+
+        const image = document.createElement("img");
+        image.src = "https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800";
+        image.alt = cafe.cafeName;
+
+        const tag = document.createElement("span");
+        tag.className = "image-tag";
+        tag.textContent = "EXPLORE";
+
+        imageContainer.appendChild(image);
+        imageContainer.appendChild(tag);
+
+        const info = document.createElement("div");
+        info.className = "cafe-info";
+
+        const heading = document.createElement("h3");
+        heading.textContent = cafe.cafeName;
+
+        const location = document.createElement("p");
+        location.className = "location";
+        location.textContent = "⌖ " + (cafe.location || "Location not provided");
+
+        const description = document.createElement("p");
+        description.className = "cafe-description";
+        description.textContent = cafe.description || "Discover this cafe and share your experience.";
+
+        const average = await getAverageRating(cafe.cafeName);
+
+        const rating = document.createElement("p");
+        rating.className = "cafe-average-rating";
+
+        if (average > 0) {
+            rating.textContent = "★ " + average.toFixed(1) + " / 5 Average Rating";
+        } else {
+            rating.textContent = "No ratings yet";
+        }
+
+        const link = document.createElement("a");
+        link.href = "#review";
+        link.className = "view-link";
+        link.textContent = "Share your experience →";
+
+        info.appendChild(heading);
+        info.appendChild(location);
+        info.appendChild(description);
+        info.appendChild(rating);
+        info.appendChild(link);
+
+        card.appendChild(imageContainer);
+        card.appendChild(info);
+
+        container.appendChild(card);
+    }
+}
+
+async function searchCafes() {
+    const keyword = document.getElementById("searchInput").value.trim();
+    const noResults = document.getElementById("noResults");
+
+    if (keyword === "") {
+        await loadCafes();
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            "/cafes/search?keyword=" + encodeURIComponent(keyword)
+        );
+
+        if (!response.ok) {
+            throw new Error("Could not search cafes");
+        }
+
+        const cafes = await response.json();
+        await displayCafes(cafes);
+
+        if (cafes.length === 0) {
+            noResults.textContent = "Cafe not found. You can still write a review for it below!";
+            noResults.hidden = false;
+        }
+
+    } catch (error) {
+        console.error("Could not search cafes:", error);
+        noResults.textContent = "Sorry, we couldn't search cafes. Please try again.";
+        noResults.hidden = false;
+    }
+}
+
+document.getElementById("searchInput").addEventListener("input", searchCafes);
+document.getElementById("reviewForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const reviewerName = document.getElementById("reviewerName").value.trim();
+    const cafeName = document.getElementById("cafeName").value.trim();
+    const rating = Number(document.getElementById("reviewRating").value);
+    const reviewTitle = document.getElementById("reviewTitle").value.trim();
+    const reviewText = document.getElementById("reviewText").value.trim();
+    const message = document.getElementById("reviewMessage");
+
+    if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+        message.textContent = "Please select a rating between 1 and 5.";
+        return;
+    }
+
+    const review = {
+        reviewerName: reviewerName,
+        cafeName: cafeName,
+        rating: rating,
+        reviewTitle: reviewTitle,
+        reviewText: reviewText
+    };
+
+    try {
+        const response = await fetch("/reviews", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(review)
+        });
+
+        if (!response.ok) {
+            throw new Error("Could not submit review");
+        }
+
+        message.textContent = "Your review was submitted successfully!";
+
+        document.getElementById("reviewForm").reset();
+
+        stars.forEach(function(star) {
+            star.classList.remove("active");
+        });
+
+        ratingMessage.textContent = "Select your rating";
+
+        await loadReviews();
+        await loadStatistics();
+        await loadCafes();
+
+    } catch (error) {
+        console.error("Review submission error:", error);
+        message.textContent = "Sorry, something went wrong. Please try again.";
+    }
+});
+let currentPage = 1;
+const reviewsPerPage = 5;
+let totalPages = 1;
+
+async function loadReviews() {
+    const container = document.getElementById("customerReviews");
+    container.innerHTML = '<p class="loading-message">Loading reviews...</p>';
+
+    try {
+        const response = await fetch("/reviews");
+
+        if (!response.ok) {
+            throw new Error("Could not load reviews");
+        }
+
+        const reviews = await response.json();
+
+        const searchInput = document.getElementById("reviewSearch");
+        const searchTerm = searchInput.value.toLowerCase().trim();
+
+        const filteredReviews = reviews.filter(function(review) {
+            return (
+                String(review.cafeName || "").toLowerCase().includes(searchTerm) ||
+                String(review.reviewerName || "").toLowerCase().includes(searchTerm) ||
+                String(review.reviewTitle || "").toLowerCase().includes(searchTerm) ||
+                String(review.reviewText || "").toLowerCase().includes(searchTerm)
+            );
+        });
+
+        const sortOption = document.getElementById("sortReviews").value;
+
+        if (sortOption === "newest") {
+            filteredReviews.sort((a, b) => b.reviewId - a.reviewId);
+        } else if (sortOption === "oldest") {
+            filteredReviews.sort((a, b) => a.reviewId - b.reviewId);
+        } else if (sortOption === "highest") {
+            filteredReviews.sort((a, b) => b.rating - a.rating);
+        } else if (sortOption === "lowest") {
+            filteredReviews.sort((a, b) => a.rating - b.rating);
+        }
+
+        container.innerHTML = "";
+
+    container.innerHTML = "";
+
+if (filteredReviews.length === 0) {
+    if (reviews.length === 0 && searchTerm === "") {
+        container.innerHTML = `<p class="error-message">No reviews yet. Be the first to share your experience!</p>`;
+    } else {
+        container.innerHTML = `<p class="error-message">No matching reviews found.</p>`;
+    }
+
+    document.getElementById("pageInfo").textContent = "Page 0";
+    document.getElementById("previousPage").disabled = true;
+    document.getElementById("nextPage").disabled = true;
+    return;
+}
+
+totalPages = Math.ceil(filteredReviews.length / reviewsPerPage);
+
+if (currentPage > totalPages) {
+    currentPage = totalPages;
+}
+
+const startIndex = (currentPage - 1) * reviewsPerPage;
+const endIndex = startIndex + reviewsPerPage;
+
+const paginatedReviews = filteredReviews.slice(startIndex, endIndex);
+
+paginatedReviews.forEach(function(review) {
+    const card = document.createElement("article");
+    card.className = "customer-card";
+
+    const cafeName = document.createElement("p");
+    cafeName.className = "customer-cafe";
+    cafeName.textContent = review.cafeName + " · Reviewed by " + review.reviewerName;
+
+    const heading = document.createElement("h3");
+    heading.textContent = review.reviewTitle;
+
+    const starsDisplay = document.createElement("p");
+    starsDisplay.className = "stars";
+
+    const rating = Number(review.rating);
+
+    if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+        starsDisplay.textContent = "Invalid rating";
+    } else {
+        starsDisplay.textContent = "★".repeat(rating) + "☆".repeat(5 - rating);
+    }
+
+    const description = document.createElement("p");
+    description.className = "customer-description";
+    description.textContent = review.reviewText;
+
+    const editButton = document.createElement("button");
+    editButton.textContent = "Edit Review";
+    editButton.className = "edit-review-btn";
+
+    editButton.onclick = function() {
+        document.getElementById("editReviewId").value = review.reviewId;
+        document.getElementById("editName").value = review.reviewerName;
+        document.getElementById("editCafe").value = review.cafeName;
+        document.getElementById("editRating").value = review.rating;
+        document.getElementById("editTitle").value = review.reviewTitle;
+        document.getElementById("editText").value = review.reviewText;
+
+        document.getElementById("editMessage").textContent = "";
+        document.getElementById("editModal").style.display = "flex";
+    };
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete Review";
+    deleteButton.className = "delete-review-btn";
+
+    deleteButton.onclick = function() {
+        document.getElementById("deleteModal").style.display = "flex";
+        document.getElementById("confirmDelete").dataset.reviewId = review.reviewId;
+    };
+
+    card.appendChild(cafeName);
+    card.appendChild(heading);
+    card.appendChild(starsDisplay);
+    card.appendChild(description);
+    card.appendChild(editButton);
+    card.appendChild(deleteButton);
+
+    container.appendChild(card);
+});
+
+document.getElementById("pageInfo").textContent =
+    "Page " + currentPage + " of " + totalPages;
+
+document.getElementById("previousPage").disabled = currentPage === 1;
+document.getElementById("nextPage").disabled = currentPage === totalPages;
+
+    } catch (error) {
+        console.error("Could not load reviews:", error);
+        container.innerHTML = `<p class="error-message">Sorry, we couldn't load the reviews. Please try again later.</p>`;
+    }
+}
+async function loadStatistics() {
+    try {
+        const reviewsResponse = await fetch("/reviews");
+        const cafesResponse = await fetch("/cafes");
+
+        if (!reviewsResponse.ok || !cafesResponse.ok) {
+            throw new Error("Could not load statistics");
+        }
+
+        const reviews = await reviewsResponse.json();
+        const cafes = await cafesResponse.json();
+
+        const totalReviews = reviews.length;
+
+        const averageRating = totalReviews === 0
+            ? 0
+            : reviews.reduce((total, review) => total + Number(review.rating), 0) / totalReviews;
+
+        document.getElementById("totalReviews").textContent = totalReviews;
+        document.getElementById("averageRating").textContent = averageRating.toFixed(1);
+        document.getElementById("totalCafes").textContent = cafes.length;
+
+    } catch (error) {
+        console.error("Statistics error:", error);
+    }
+}
+document.getElementById("closeDeleteModal").addEventListener("click", function() {
+    document.getElementById("deleteModal").style.display = "none";
+});
+
+document.getElementById("cancelDelete").addEventListener("click", function() {
+    document.getElementById("deleteModal").style.display = "none";
+});
+
+document.getElementById("confirmDelete").addEventListener("click", async function() {
+    const reviewId = this.dataset.reviewId;
+
+    try {
+        const response = await fetch("/reviews/" + reviewId, {
+            method: "DELETE"
+        });
+
+        if (!response.ok) {
+            throw new Error("Could not delete review");
+        }
+
+        document.getElementById("deleteModal").style.display = "none";
+
+        await loadReviews();
+        await loadStatistics();
+        await loadCafes();
+
+    } catch (error) {
+        console.error("Delete review error:", error);
+        alert("Sorry, the review could not be deleted.");
+    }
+});
+
+
+document.getElementById("closeEditModal").addEventListener("click", function() {
+    document.getElementById("editModal").style.display = "none";
+});
+
+window.addEventListener("click", function(event) {
+    const editModal = document.getElementById("editModal");
+    const deleteModal = document.getElementById("deleteModal");
+
+    if (event.target === editModal) {
+        editModal.style.display = "none";
+    }
+
+    if (event.target === deleteModal) {
+        deleteModal.style.display = "none";
+    }
+});
+
+
+document.getElementById("editReviewForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const reviewId = document.getElementById("editReviewId").value;
+    const rating = Number(document.getElementById("editRating").value);
+    const message = document.getElementById("editMessage");
+
+    if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+        message.textContent = "Please select a rating between 1 and 5.";
+        return;
+    }
+
+    const updatedReview = {
+        reviewerName: document.getElementById("editName").value.trim(),
+        cafeName: document.getElementById("editCafe").value.trim(),
+        rating: rating,
+        reviewTitle: document.getElementById("editTitle").value.trim(),
+        reviewText: document.getElementById("editText").value.trim()
+    };
+
+    try {
+        const response = await fetch("/reviews/" + reviewId, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(updatedReview)
+        });
+
+        if (!response.ok) {
+            throw new Error("Could not update review");
+        }
+
+        message.textContent = "Review updated successfully!";
+
+        await loadReviews();
+        await loadStatistics();
+        await loadCafes();
+
+        document.getElementById("editModal").style.display = "none";
+
+    } catch (error) {
+        console.error("Edit review error:", error);
+        message.textContent = "Sorry, the review could not be updated.";
+    }
+});
+
+
+const starRating = document.getElementById("starRating");
+const ratingInput = document.getElementById("reviewRating");
+const ratingMessage = document.getElementById("ratingMessage");
+const stars = starRating.querySelectorAll("span");
+
+stars.forEach(function(star) {
+    star.addEventListener("click", function() {
+        const selectedRating = Number(this.dataset.value);
+        ratingInput.value = selectedRating;
+
+        stars.forEach(function(item) {
+            const value = Number(item.dataset.value);
+
+            if (value <= selectedRating) {
+                item.classList.add("active");
+            } else {
+                item.classList.remove("active");
+            }
+        });
+
+        ratingMessage.textContent = selectedRating + " out of 5 stars selected";
+    });
+});
+
+
+document.getElementById("sortReviews").addEventListener("change", function() {
+    currentPage = 1;
+    loadReviews();
+});
+
+document.getElementById("reviewSearch").addEventListener("input", function() {
+    currentPage = 1;
+    loadReviews();
+});
+
+document.getElementById("previousPage").addEventListener("click", function() {
+    if (currentPage > 1) {
+        currentPage--;
+        loadReviews();
+    }
+});
+
+document.getElementById("nextPage").addEventListener("click", function() {
+    if (currentPage < totalPages) {
+        currentPage++;
+        loadReviews();
+    }
+});
+
+
+const backToTopButton = document.getElementById("backToTop");
+
+window.addEventListener("scroll", function() {
+    if (window.scrollY > 300) {
+        backToTopButton.style.display = "block";
+    } else {
+        backToTopButton.style.display = "none";
+    }
+});
+
+backToTopButton.addEventListener("click", function() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+
+
+loadCafes();
+loadReviews();
+loadStatistics();
+
+const darkModeToggle = document.getElementById("darkModeToggle");
+
+if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark-mode");
+    darkModeToggle.textContent = "☀️ Light Mode";
+}
+
+darkModeToggle.addEventListener("click", function() {
+    document.body.classList.toggle("dark-mode");
+
+    if (document.body.classList.contains("dark-mode")) {
+        localStorage.setItem("theme", "dark");
+        this.textContent = "☀️ Light Mode";
+    } else {
+        localStorage.setItem("theme", "light");
+        this.textContent = "🌙 Dark Mode";
+    }
+});
+
+</script>
+</body>
+</html>
